@@ -1,0 +1,866 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --verde:#006637;
+  --amarelo:#FFDF00;
+  --azul:#002776;
+  --branco:#F8F6F0;
+  --cinza:#1a1a1a;
+  --cinza2:#2d2d2d;
+  --cinza3:#3d3d3d;
+  --texto:#e8e6e0;
+  --muted:#888;
+  --border:rgba(255,255,255,0.08);
+}
+body{background:var(--cinza);color:var(--texto);font-family:'DM Sans',sans-serif;min-height:100vh;}
+
+/* HEADER */
+.war-header{
+  background:linear-gradient(135deg,#001a0e 0%,#002d14 50%,#001a0e 100%);
+  border-bottom:1px solid var(--verde);
+  padding:24px 24px 20px;
+  position:relative;
+  overflow:hidden;
+}
+.war-header::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(0,102,55,0.03) 40px,rgba(0,102,55,0.03) 41px);
+}
+.header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;position:relative;}
+.brand-tag{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:11px;letter-spacing:.2em;color:var(--verde);
+  background:rgba(0,102,55,0.15);border:1px solid rgba(0,102,55,0.3);
+  padding:4px 10px;border-radius:2px;margin-bottom:8px;display:inline-block;
+}
+.war-title{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:.04em;line-height:1;color:var(--branco);}
+.war-title span{color:var(--amarelo);}
+.war-sub{font-size:13px;color:var(--muted);margin-top:6px;font-weight:300;letter-spacing:.02em;}
+.flag-badge{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(0,39,118,0.3);border:1px solid rgba(0,39,118,0.5);
+  border-radius:4px;padding:8px 12px;flex-shrink:0;
+}
+.flag-badge .fb-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--amarelo);line-height:1;}
+.flag-badge .fb-label{font-size:10px;color:var(--muted);letter-spacing:.08em;}
+.stats-row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;position:relative;}
+.stat-chip{
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  border-radius:4px;padding:6px 12px;
+  font-size:11px;color:var(--muted);
+  display:flex;align-items:center;gap:6px;
+}
+.stat-chip b{color:var(--texto);font-weight:500;}
+.dot-status{width:6px;height:6px;border-radius:50%;}
+
+/* NAV */
+.nav-tabs{
+  display:flex;gap:0;border-bottom:1px solid var(--border);
+  background:#141414;padding:0 24px;overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.nav-tab{
+  font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);padding:12px 16px;cursor:pointer;
+  border-bottom:2px solid transparent;white-space:nowrap;
+  transition:all .2s;flex-shrink:0;
+}
+.nav-tab:hover{color:var(--texto);}
+.nav-tab.active{color:var(--amarelo);border-bottom-color:var(--amarelo);}
+
+/* MAIN */
+.main{padding:20px 24px;}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* SECTION */
+.section-title{
+  font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.06em;
+  color:var(--amarelo);margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* DAY CARD */
+.day-grid{display:flex;flex-direction:column;gap:12px;}
+.day-card{
+  background:var(--cinza2);border:1px solid var(--border);border-radius:6px;overflow:hidden;
+}
+.day-header{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;
+  border-bottom:1px solid transparent;transition:border-color .2s;
+}
+.day-header:hover{border-bottom-color:var(--border);}
+.day-num{
+  font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1;
+  color:var(--amarelo);min-width:32px;
+}
+.day-info{flex:1;}
+.day-name{font-size:14px;font-weight:600;color:var(--texto);}
+.day-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+.day-tags{display:flex;gap:4px;flex-wrap:wrap;}
+.day-tag{
+  font-size:10px;padding:2px 7px;border-radius:20px;font-weight:500;
+  letter-spacing:.03em;
+}
+.day-body{padding:0 16px 16px;display:none;}
+.day-body.open{display:block;}
+.day-section{margin-top:14px;}
+.ds-label{
+  font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.ds-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* POST CARD */
+.post-list{display:flex;flex-direction:column;gap:6px;}
+.post-item{
+  background:var(--cinza3);border:1px solid var(--border);border-radius:5px;
+  padding:10px 12px;
+}
+.post-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.post-time{
+  font-family:'DM Mono',monospace;font-size:11px;color:var(--amarelo);
+  background:rgba(255,223,0,0.1);border:1px solid rgba(255,223,0,0.2);
+  padding:2px 7px;border-radius:3px;flex-shrink:0;
+}
+.post-who{font-size:12px;font-weight:600;color:var(--texto);}
+.post-format{font-size:10px;color:var(--muted);margin-left:auto;text-transform:uppercase;letter-spacing:.05em;}
+.post-what{font-size:12px;color:#aaa;line-height:1.5;margin-bottom:6px;}
+.post-copy{
+  background:rgba(0,102,55,0.1);border-left:2px solid var(--verde);
+  padding:6px 10px;border-radius:0 3px 3px 0;
+  font-size:11px;color:#bbb;line-height:1.5;font-style:italic;
+}
+.post-copy b{color:var(--texto);font-style:normal;}
+
+/* INFLUENCER GRID */
+.inf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+.inf-card{
+  background:var(--cinza2);border:1px solid var(--border);border-radius:5px;
+  padding:10px 12px;transition:border-color .2s;
+}
+.inf-card:hover{border-color:rgba(255,223,0,0.3);}
+.inf-wave-badge{
+  font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  padding:2px 6px;border-radius:2px;display:inline-block;margin-bottom:6px;
+}
+.inf-name{font-size:14px;font-weight:600;color:var(--texto);margin-bottom:2px;}
+.inf-day{font-size:11px;color:var(--muted);}
+.inf-serial{font-family:'DM Mono',monospace;font-size:10px;color:var(--amarelo);margin-top:4px;opacity:.7;}
+.inf-objective{font-size:11px;color:#999;margin-top:4px;line-height:1.4;}
+.inf-format{font-size:10px;margin-top:6px;color:var(--muted);}
+.inf-format span{color:var(--texto);}
+
+/* BRIEFING */
+.brief-block{
+  background:var(--cinza2);border:1px solid var(--border);border-radius:6px;
+  padding:14px 16px;margin-bottom:10px;
+}
+.brief-title{font-size:13px;font-weight:600;color:var(--texto);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.brief-title .bt-tag{font-size:10px;padding:2px 6px;border-radius:2px;font-weight:500;}
+.brief-text{font-size:12px;color:#aaa;line-height:1.7;}
+.brief-text b{color:var(--texto);font-weight:500;}
+.copy-box{
+  background:rgba(0,39,118,0.15);border:1px solid rgba(0,39,118,0.3);
+  border-radius:4px;padding:12px 14px;margin-top:10px;
+  font-size:12px;color:#bbb;line-height:1.7;font-style:italic;
+}
+.copy-box .copy-title{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+
+/* ALERT */
+.alert-box{
+  border-radius:4px;padding:10px 14px;margin-bottom:12px;
+  font-size:12px;line-height:1.6;
+}
+.alert-green{background:rgba(0,102,55,0.12);border:1px solid rgba(0,102,55,0.3);color:#7dcca4;}
+.alert-yellow{background:rgba(255,223,0,0.08);border:1px solid rgba(255,223,0,0.2);color:#ccb800;}
+.alert-red{background:rgba(200,30,30,0.1);border:1px solid rgba(200,30,30,0.3);color:#e07070;}
+
+/* CHECKLIST */
+.checklist{display:flex;flex-direction:column;gap:6px;}
+.check-item{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--cinza2);border:1px solid var(--border);border-radius:4px;
+  padding:10px 12px;
+}
+.check-box{
+  width:16px;height:16px;border:1px solid var(--border);border-radius:3px;
+  flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.check-box.done{background:var(--verde);border-color:var(--verde);}
+.check-box.done::after{content:'✓';font-size:10px;color:#fff;font-weight:700;}
+.check-label{font-size:12px;color:#aaa;line-height:1.5;}
+.check-label b{color:var(--texto);font-weight:500;}
+.check-tag{font-size:10px;padding:1px 6px;border-radius:20px;margin-left:6px;display:inline-block;}
+
+/* TRAFEGO */
+.traf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;}
+.traf-card{background:var(--cinza2);border:1px solid var(--border);border-radius:5px;padding:12px;}
+.traf-phase{font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--muted);margin-bottom:4px;}
+.traf-budget{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--amarelo);line-height:1;}
+.traf-objetivo{font-size:11px;color:#aaa;margin-top:4px;line-height:1.4;}
+.traf-seg{font-size:10px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px solid var(--border);}
+
+/* UTILS */
+.gap{height:16px;}
+.mono{font-family:'DM Mono',monospace;}
+.chevron{font-size:10px;color:var(--muted);margin-left:auto;transition:transform .2s;}
+.chevron.open{transform:rotate(90deg);}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="war-header">
+  <div class="header-top">
+    <div>
+      <div class="brand-tag">NC EXTREME · WAR ROOM</div>
+      <div class="war-title">ORGULHO<br><span>BRASILEIRO</span></div>
+      <div class="war-sub">Grip Duo Face · Edição Limitada · Cronograma Operacional de Lançamento</div>
+    </div>
+    <div class="flag-badge">
+      <div>
+        <div class="fb-num">1.000</div>
+        <div class="fb-label">UNIDADES</div>
+        <div class="fb-label">NUMERADAS</div>
+      </div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-chip"><div class="dot-status" style="background:#4ade80"></div><b>17</b> influencers</div>
+    <div class="stat-chip"><div class="dot-status" style="background:#facc15"></div><b>4</b> waves</div>
+    <div class="stat-chip"><b>7 dias</b> de campanha</div>
+    <div class="stat-chip"><b>Seg 28/04</b> → <b>Sáb 03/05</b></div>
+    <div class="stat-chip"><b>Lançamento:</b> Sáb às 10h</div>
+    <div class="stat-chip"><div class="dot-status" style="background:#f87171"></div><b>R$5k</b> tráfego</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="showTab('cronograma',this)">Cronograma</div>
+  <div class="nav-tab" onclick="showTab('influencers',this)">Influencers</div>
+  <div class="nav-tab" onclick="showTab('briefing',this)">Briefing</div>
+  <div class="nav-tab" onclick="showTab('trafego',this)">Tráfego</div>
+  <div class="nav-tab" onclick="showTab('checklist',this)">Checklist</div>
+</div>
+
+<!-- ===================== TAB: CRONOGRAMA ===================== -->
+<div class="main">
+<div id="tab-cronograma" class="tab-content active">
+
+  <div class="section-title">Semana operacional</div>
+
+  <div class="day-grid">
+
+    <!-- SEG -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay('seg')">
+        <div class="day-num">Seg</div>
+        <div class="day-info">
+          <div class="day-name">28/04 — Teaser "chegou algo"</div>
+          <div class="day-sub">Wave 1 entra · NC posta vídeo emocional · Tráfego awareness liga</div>
+        </div>
+        <div class="day-tags">
+          <span class="day-tag" style="background:rgba(29,158,117,0.15);color:#5dd4a4">Wave 1</span>
+          <span class="day-tag" style="background:rgba(255,223,0,0.1);color:#ccb800">Tráfego</span>
+        </div>
+        <div class="chevron" id="chev-seg">›</div>
+      </div>
+      <div class="day-body" id="day-seg">
+        <div class="day-section">
+          <div class="ds-label">NC Extreme — Posts oficiais</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top">
+                <div class="post-time">08h00</div>
+                <div class="post-who">@ncextremeoficial — Feed</div>
+                <div class="post-format">Reel 30s</div>
+              </div>
+              <div class="post-what">Vídeo emocional: mão feminina/masculina suada na barra. Grip aparesce por 1 segundo. Narração do vídeo macro da campanha. Sem mostrar produto inteiro.</div>
+              <div class="post-copy"><b>Copy:</b> "O Brasil nunca foi um lugar que só assiste. Algo vem aí. 1.000 unidades. Numeradas. <b>#OrgulhoBrasileiro #NCExtreme</b>"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top">
+                <div class="post-time">15h00</div>
+                <div class="post-who">@ncextremeoficial — Stories</div>
+                <div class="post-format">Story x3</div>
+              </div>
+              <div class="post-what">Story 1: bandeira verde/amarela + "algo está sendo forjado". Story 2: caixa lacrada com brasão NC. Story 3: contagem "1.000 / numeradas / só essa semana".</div>
+              <div class="post-copy"><b>Copy story 3:</b> "Cada unidade tem um número. Cada número tem um dono. O seu ainda está disponível. 🇧🇷"</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Wave 1 — Influencers postam</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top">
+                <div class="post-time">15h00</div>
+                <div class="post-who">LARAH</div>
+                <div class="post-format">Story + Reel</div>
+              </div>
+              <div class="post-what">Kit chegando em casa — mostra a caixa fechada com o brasão NC, sem abrir. Reação genuína de quem recebeu algo especial.</div>
+              <div class="post-copy"><b>Copy:</b> "A NC me mandou algo. Número de série exclusivo. Não posso mostrar ainda. Mas olha essa caixa... 🇧🇷 Em breve."</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top">
+                <div class="post-time">15h00</div>
+                <div class="post-who">VINÍCIUS</div>
+                <div class="post-format">Story</div>
+              </div>
+              <div class="post-what">Story mostrando a embalagem por cima. "Recebi algo da NC e não posso falar ainda." Cria curiosidade na base dele.</div>
+              <div class="post-copy"><b>Copy:</b> "1.000 unidades. Numeradas. O meu número chegou em casa. Aguarda. 🔒🇧🇷"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top">
+                <div class="post-time">17h00</div>
+                <div class="post-who">KATHLEEN</div>
+                <div class="post-format">Reel curto</div>
+              </div>
+              <div class="post-what">Reel estético: caixa NC na mesa de treino, luz boa, sem abrir. Trilha sonora forte. Termina com "Em breve 🇧🇷".</div>
+              <div class="post-copy"><b>Copy:</b> "Acabou de chegar aqui. Número de série reservado. Esse vai ser histórico. #NCExtreme #OrgulhoBrasileiro"</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Tráfego pago</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">08h00</div><div class="post-who">Meta Ads — Awareness</div><div class="post-format">R$400/dia</div></div>
+              <div class="post-what">Sobe o vídeo emocional da NC como anúncio. Objetivo: alcance. Segmentação: crossfit + musculação + corrida, 18–45 anos, Brasil inteiro.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TER -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay('ter')">
+        <div class="day-num">Ter</div>
+        <div class="day-info">
+          <div class="day-name">29/04 — Wave 1 continua · Educação de produto</div>
+          <div class="day-sub">Perolla e Alexandre postam · NC explica os diferenciais técnicos</div>
+        </div>
+        <div class="day-tags">
+          <span class="day-tag" style="background:rgba(29,158,117,0.15);color:#5dd4a4">Wave 1</span>
+        </div>
+        <div class="chevron" id="chev-ter">›</div>
+      </div>
+      <div class="day-body" id="day-ter">
+        <div class="day-section">
+          <div class="ds-label">NC Extreme — Posts oficiais</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">12h00</div><div class="post-who">@ncextremeoficial — Feed</div><div class="post-format">Carrossel</div></div>
+              <div class="post-what">Carrossel técnico: slide a slide explicando os diferenciais — 7mm de neoprene, couro não-animal, lona, número de série. Visual de produto sem vender ainda.</div>
+              <div class="post-copy"><b>Copy:</b> "Dois materiais. Uma proteção diferente. 1.000 unidades com número de série único. Isso não é grip — é legado. 🇧🇷 #OrgulhoBrasileiro"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">19h00</div><div class="post-who">@ncextremeoficial — Stories</div><div class="post-format">Story quiz</div></div>
+              <div class="post-what">Story com caixinha de pergunta: "O que você acha que a NC vai lançar?" — engajamento, coleta de curiosidade, alimenta o algoritmo.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Wave 1 — Influencers postam</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">15h00</div><div class="post-who">PEROLLA</div><div class="post-format">Story</div></div>
+              <div class="post-what">Story mostrando a embalagem chegando pelo rastreio ou já em casa. Teaser sem abrir. Menciona que o número de série é dele.</div>
+              <div class="post-copy"><b>Copy:</b> "Unidade numerada na minha mão. Breve revelação. 🇧🇷🔒 @ncextremeoficial"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">17h00</div><div class="post-who">ALEXANDRE</div><div class="post-format">Reel</div></div>
+              <div class="post-what">Reel de força — treino pesado na barra, sem grip ainda. Fala que algo novo vai mudar o jogo. Encerra com @ncextremeoficial e 🇧🇷.</div>
+              <div class="post-copy"><b>Copy:</b> "Treinando pesado esperando o que vem aí. A NC guardou algo especial. 1.000 e só. #NCExtreme"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUA -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay('qua')">
+        <div class="day-num">Qua</div>
+        <div class="day-info">
+          <div class="day-name">30/04 — REVEAL OFICIAL DO PRODUTO</div>
+          <div class="day-sub">Wave 2 revela · NC posta o produto pela primeira vez · Tráfego consideração</div>
+        </div>
+        <div class="day-tags">
+          <span class="day-tag" style="background:rgba(186,117,23,0.2);color:#f0a830">Wave 2</span>
+          <span class="day-tag" style="background:rgba(255,223,0,0.1);color:#ccb800">Tráfego</span>
+        </div>
+        <div class="chevron" id="chev-qua">›</div>
+      </div>
+      <div class="day-body" id="day-qua">
+        <div class="day-section">
+          <div class="ds-label">NC Extreme — Posts oficiais</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">10h00</div><div class="post-who">@ncextremeoficial — Feed</div><div class="post-format">Foto produto</div></div>
+              <div class="post-what">REVEAL: as fotos das duas imagens (enviadas por você) — o grip em destaque total, com a bandeira. Post fixado.</div>
+              <div class="post-copy"><b>Copy:</b> "Grip Duo Face Orgulho Brasileiro. 1.000 unidades. Numeradas. Face couro não-animal + lona. Neoprene 7mm no punho. Cada unidade tem um número. Cada número tem um dono. Link na bio para garantir o seu. 🇧🇷 #OrgulhoBrasileiro #NCExtreme"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">15h00</div><div class="post-who">@ncextremeoficial — Stories</div><div class="post-format">Story x4</div></div>
+              <div class="post-what">Story 1: zoom no número de série. Story 2: detalhe do neoprene 7mm. Story 3: detalhe couro não-animal vs lona. Story 4: "disponível em breve — link na bio".</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">20h00</div><div class="post-who">@ncextremeoficial — Reel</div><div class="post-format">Reel produto</div></div>
+              <div class="post-what">Reel mostrando o grip nas mãos, na barra, com boa iluminação. Música impactante. Mostra os dois lados do grip em uso real.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Wave 2 — Reveal nos influencers</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">10h00</div><div class="post-who">CACAUZINHO</div><div class="post-format">Reel unboxing</div></div>
+              <div class="post-what">Unboxing completo e reativo — abre a caixa ao vivo, mostra o cartão com o número de série, o grip, os detalhes. Energia alta.</div>
+              <div class="post-copy"><b>Copy:</b> "Unidade #[número]. Essa é minha. 1.000 no mundo inteiro. Grip Duo Face Orgulho Brasileiro da NC. Neoprene 7mm — nunca senti isso no punho. Isso é produto nacional de nível. 🇧🇷 @ncextremeoficial"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">12h00</div><div class="post-who">SORAIA</div><div class="post-format">Reel unboxing</div></div>
+              <div class="post-what">Unboxing feminino — foco na estética do produto, no bordado da bandeira, no conforto. Vibe mais cuidadosa e detalhista.</div>
+              <div class="post-copy"><b>Copy:</b> "Minha unidade chegou. Esse grip é diferente de tudo que já usei — o couro não-animal de um lado, a lona do outro, e 7mm de neoprene no punho. NC acertou em cheio. 🇧🇷 #NCExtreme"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">15h00</div><div class="post-who">GABRIEL</div><div class="post-format">Reel técnico</div></div>
+              <div class="post-what">Review técnico — compara com grip tradicional, explica o diferencial do 7mm, mostra os dois lados em uso. Foco em performance.</div>
+              <div class="post-copy"><b>Copy:</b> "Review honesto: Grip Duo Face Orgulho Brasileiro. O 7mm de neoprene muda a sessão inteira — punho descansa, você vai mais longe. Edição de 1.000. Link na bio. 🇧🇷"</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Tráfego pago</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">10h00</div><div class="post-who">Meta Ads — Consideração</div><div class="post-format">R$500/dia</div></div>
+              <div class="post-what">Sobe anúncio do reveal do produto. Objetivo: visitas ao e-commerce. Começa a construir audiência de retargeting. Criativo: foto do grip + "1.000 numeradas".</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUI -->
+    <div class="day-card">
+      <div class="day-header" onclick="toggleDay('qui')">
+        <div class="day-num">Qui</div>
+        <div class="day-info">
+          <div class="day-name">01/05 — Wave 2 finaliza · Wave 3 aquece</div>
+          <div class="day-sub">Regina e Dan postam · Ranna e Carol entram · NC posta prova social</div>
+        </div>
+        <div class="day-tags">
+          <span class="day-tag" style="background:rgba(186,117,23,0.2);color:#f0a830">Wave 2</span>
+          <span class="day-tag" style="background:rgba(99,153,34,0.2);color:#a3d45a">Wave 3</span>
+        </div>
+        <div class="chevron" id="chev-qui">›</div>
+      </div>
+      <div class="day-body" id="day-qui">
+        <div class="day-section">
+          <div class="ds-label">NC Extreme — Posts oficiais</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">12h00</div><div class="post-who">@ncextremeoficial — Stories</div><div class="post-format">Repost</div></div>
+              <div class="post-what">Repost dos melhores conteúdos da Wave 2 (Cacauzinho, Soraia, Gabriel). Prova social orgânica — deixa os seguidores verem que influencers reais estão usando.</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">18h00</div><div class="post-who">@ncextremeoficial — Feed</div><div class="post-format">Carrossel</div></div>
+              <div class="post-what">Carrossel "o que torna esse grip diferente" — detalhe por detalhe técnico com foto linda de cada parte do grip. Educação + desejo.</div>
+              <div class="post-copy"><b>Copy:</b> "Dois lados. Uma missão. O grip que carrega o peso de representar o Brasil. 🇧🇷 1.000 unidades. Numeradas. Disponível em breve."</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Wave 2 — finalização</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">09h00</div><div class="post-who">REGINA</div><div class="post-format">Reel treino</div></div>
+              <div class="post-what">Treino real com o grip — barra, pull-up, muscle-up. Foco no punho e no conforto. Mostra o neoprene absorvendo o impacto. Copy com emoção.</div>
+              <div class="post-copy"><b>Copy:</b> "Esse grip é diferente. Treino com ele e sinto que o punho descansou mais do que nunca. NC acertou no 7mm. Unidade numerada, 1.000 no mundo. 🇧🇷 @ncextremeoficial"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">15h00</div><div class="post-who">DAN</div><div class="post-format">Reel + Story</div></div>
+              <div class="post-what">Reel mostrando os dois lados do grip em detalhe — couro não-animal e lona. Story falando do número de série com orgulho.</div>
+              <div class="post-copy"><b>Copy:</b> "Face seca suor de couro não-animal de um lado, lona do outro. Cada detalhe pensado. Isso é produto brasileiro sério. 🇧🇷 #OrgulhoBrasileiro #NCExtreme"</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Wave 3 — aquecimento antecipado</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">17h00</div><div class="post-who">RANNA</div><div class="post-format">Story</div></div>
+              <div class="post-what">Story antecipado: "Amanhã eu mostro tudo. Treino com o Orgulho Brasileiro." Gera expectativa para a sexta.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEX -->
+    <div class="day-card" style="border-color:rgba(99,153,34,0.4)">
+      <div class="day-header" onclick="toggleDay('sex')">
+        <div class="day-num" style="color:#a3d45a">Sex</div>
+        <div class="day-info">
+          <div class="day-name">02/05 — 🥇 MELHOR DIA · Wave 3 + urgência</div>
+          <div class="day-sub">Pico de conversão · 4 influencers postam · Link ativo · Tráfego retargeting</div>
+        </div>
+        <div class="day-tags">
+          <span class="day-tag" style="background:rgba(99,153,34,0.25);color:#a3d45a">Wave 3</span>
+          <span class="day-tag" style="background:rgba(255,223,0,0.1);color:#ccb800">Pico</span>
+        </div>
+        <div class="chevron" id="chev-sex">›</div>
+      </div>
+      <div class="day-body" id="day-sex">
+        <div class="alert-box alert-green">Sexta é o melhor dia de conversão. Tudo o que for publicado hoje deve ter link direto para o e-commerce. A NC começa a deixar escapar que o lançamento é amanhã.</div>
+        <div class="day-section">
+          <div class="ds-label">NC Extreme — Posts oficiais</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">10h00</div><div class="post-who">@ncextremeoficial — Stories</div><div class="post-format">Contagem</div></div>
+              <div class="post-what">Stories com contagem regressiva: "Falta 1 dia". Mostrar a caixa, o número de série, a bandeira. Urgência crescente.</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">15h00</div><div class="post-who">@ncextremeoficial — Reel</div><div class="post-format">Reel urgência</div></div>
+              <div class="post-what">Reel com os melhores takes dos influencers + narração: "1.000 unidades. Amanhã você descobre o seu número." Gera FOMO.</div>
+              <div class="post-copy"><b>Copy:</b> "Amanhã. 10h. 1.000 unidades numeradas. Quando acabar, acabou. 🇧🇷 #OrgulhoBrasileiro"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">20h00</div><div class="post-who">@ncextremeoficial — Stories</div><div class="post-format">Story contagem</div></div>
+              <div class="post-what">"Menos de 14 horas. Você vai garantir o seu?" — caixinha de resposta. Engajamento noturno.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Wave 3 — Pressão total</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">14h00</div><div class="post-who">RANNA</div><div class="post-format">Reel WOD</div></div>
+              <div class="post-what">WOD completo com o grip — pull-ups, toes-to-bar, tudo com o Orgulho Brasileiro. Suado, real, intenso. Link na bio ativo.</div>
+              <div class="post-copy"><b>Copy:</b> "Treino de hoje foi com o Grip Orgulho Brasileiro. O 7mm muda tudo — punho firme do início ao fim. Amanhã abre o link. Só 1.000. 🇧🇷 @ncextremeoficial #OrgulhoBrasileiro"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">15h00</div><div class="post-who">CAROL</div><div class="post-format">Reel feminino</div></div>
+              <div class="post-what">Treino feminino com o grip — sequência de barra, kipping. Mostra o punho protegido. Copy de urgência com link.</div>
+              <div class="post-copy"><b>Copy:</b> "Usei no treino de hoje e não quero mais voltar pro grip comum. Amanhã abre. Corre que são 1.000 e vai rápido. Link na bio. 🇧🇷"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">16h00</div><div class="post-who">GABRIELA</div><div class="post-format">Reel performance</div></div>
+              <div class="post-what">Performance alta — muscle-ups, bar complex. O grip aparece em todos os movimentos. Vibe de campeonato, de superação.</div>
+              <div class="post-copy"><b>Copy:</b> "Produto que entrega na hora que mais importa. Grip Orgulho Brasileiro — edição de 1.000. Amanhã é o dia. 🇧🇷 @ncextremeoficial"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">20h00</div><div class="post-who">BÁRBARA</div><div class="post-format">Story urgência</div></div>
+              <div class="post-what">Story de fechamento noturno com swipe-up/link: "Você ainda não garantiu o seu? Abre amanhã às 10h. São 1.000. Eu já sei o número do meu."</div>
+              <div class="post-copy"><b>Copy:</b> "Última chance de se preparar. Amanhã 10h — link vai ao ar. Vai rápido. 🇧🇷🔥 @ncextremeoficial"</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Tráfego pago</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">08h00</div><div class="post-who">Meta Ads — Retargeting</div><div class="post-format">R$800/dia</div></div>
+              <div class="post-what">Impactar quem visitou o e-commerce e não comprou. Criativo: produto + "amanhã 10h + 1.000 unidades". Urgência máxima. Maior investimento do ciclo.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAB -->
+    <div class="day-card" style="border-color:rgba(83,74,183,0.5)">
+      <div class="day-header" onclick="toggleDay('sab')">
+        <div class="day-num" style="color:#a89ef5">Sáb</div>
+        <div class="day-info">
+          <div class="day-name">03/05 — 🚀 LANÇAMENTO OFICIAL</div>
+          <div class="day-sub">10h abre o e-commerce · Wave 4 postam em 3 horários · Live · Loja Experience</div>
+        </div>
+        <div class="day-tags">
+          <span class="day-tag" style="background:rgba(83,74,183,0.2);color:#a89ef5">Wave 4</span>
+          <span class="day-tag" style="background:rgba(255,223,0,0.1);color:#ccb800">D-day</span>
+        </div>
+        <div class="chevron" id="chev-sab">›</div>
+      </div>
+      <div class="day-body" id="day-sab">
+        <div class="alert-box alert-yellow">Sábado: 3 janelas de postagem — 10h (abertura), 15h (pico de conversão), 20h (fechamento). A NC posta atualização de estoque ao longo do dia.</div>
+        <div class="day-section">
+          <div class="ds-label">NC Extreme — Posts oficiais</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">10h00</div><div class="post-who">@ncextremeoficial — Feed + Stories</div><div class="post-format">Abertura</div></div>
+              <div class="post-what">Post fixado: "ABRIU. Link na bio." + Stories com o link direto ao e-commerce. Capa da caixa, número de série, foto do produto.</div>
+              <div class="post-copy"><b>Copy:</b> "É agora. Grip Duo Face Orgulho Brasileiro. 1.000 unidades numeradas. Cada número tem um dono. O seu está esperando. Link na bio. 🇧🇷🔥 #OrgulhoBrasileiro #NCExtreme"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">13h00</div><div class="post-who">@ncextremeoficial — Stories</div><div class="post-format">Update estoque</div></div>
+              <div class="post-what">"X unidades já foram. Ainda tem o seu?" — número real de vendas. Escassez verdadeira é o melhor gatilho.</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">15h00</div><div class="post-who">@ncextremeoficial — Stories</div><div class="post-format">Update pico</div></div>
+              <div class="post-what">Update no pico de conversão: "Estamos em [X] vendidas. Voa." Link ativo no story.</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">20h00</div><div class="post-who">@ncextremeoficial — Stories</div><div class="post-format">Fechamento</div></div>
+              <div class="post-what">Último update do dia: "Última janela de hoje. Amanhã pode não ter mais." — cria urgência noturna.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Wave 4 — Lançamento nos 3 horários</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">10h00</div><div class="post-who">GABIZINHA</div><div class="post-format">Reel abertura</div></div>
+              <div class="post-what">Reel de abertura: "ABRIU! Link na bio agora." Usa o grip em treino ou faz o unboxing final. Alta energia, swipe-up direto.</div>
+              <div class="post-copy"><b>Copy:</b> "ABRIU! Grip Duo Face Orgulho Brasileiro — 1.000 unidades numeradas. O meu é o #[número]. Link na bio agora. Corre! 🇧🇷🔥 @ncextremeoficial"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">15h00</div><div class="post-who">LUANA</div><div class="post-format">Reel pico</div></div>
+              <div class="post-what">Reel no pico de conversão: treino com o grip, mostra o número de série, urgência de estoque. Link na bio com contagem.</div>
+              <div class="post-copy"><b>Copy:</b> "Ainda tem no link — mas tá indo rápido. Grip Orgulho Brasileiro. 7mm de neoprene, couro não-animal. Produto brasileiro de verdade. 🇧🇷 @ncextremeoficial"</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">20h00</div><div class="post-who">INÊZ</div><div class="post-format">Story fechamento</div></div>
+              <div class="post-what">Story de fechamento noturno: "Última chance. Ainda tem algumas unidades. O número que sobrar não volta." Link direto.</div>
+              <div class="post-copy"><b>Copy:</b> "Último aviso de hoje. Se você ainda não garantiu o seu número, é agora. Amanhã pode não ter mais. 🇧🇷 @ncextremeoficial — link na bio."</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Ações presenciais</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">10h00</div><div class="post-who">NC Experience — Loja Goiânia</div><div class="post-format">Drop físico</div></div>
+              <div class="post-what">Loja aberta com o kit físico em display. Experiência de marca presencial — quem compra na loja recebe o cartão com o número de série na hora. Gera conteúdo espontâneo.</div>
+            </div>
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">15h00</div><div class="post-who">Live NC Experience</div><div class="post-format">Live Instagram</div></div>
+              <div class="post-what">Live com atleta/influencer treinando com o grip ao vivo. Puxa audiência para o e-commerce durante a transmissão. Mostra as unidades restantes em tempo real.</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-section">
+          <div class="ds-label">Tráfego pago</div>
+          <div class="post-list">
+            <div class="post-item">
+              <div class="post-top"><div class="post-time">10h00</div><div class="post-who">Meta Ads — Conversão</div><div class="post-format">R$1.000/dia</div></div>
+              <div class="post-what">Maior investimento do ciclo. Retargeting total + lookalike de compradores. Criativo: produto + número + urgência de estoque. Objetivo: compra.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /day-grid -->
+</div>
+
+<!-- ===================== TAB: INFLUENCERS ===================== -->
+<div id="tab-influencers" class="tab-content">
+  <div class="section-title">17 influencers · 4 waves</div>
+  <div class="inf-grid">
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(29,158,117,0.15);color:#5dd4a4">Wave 1 · Seg</span><div class="inf-name">Larah</div><div class="inf-day">28/04 · 15h · Story + Reel</div><div class="inf-serial">#serie-001</div><div class="inf-objective">Abertura emocional — caixa fechada, número reservado, sem revelar</div><div class="inf-format">Formato: <span>Story + Reel teaser</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(29,158,117,0.15);color:#5dd4a4">Wave 1 · Seg</span><div class="inf-name">Vinícius</div><div class="inf-day">28/04 · 15h · Story</div><div class="inf-serial">#serie-002</div><div class="inf-objective">Kit misterioso — embalagem por cima, não pode falar ainda</div><div class="inf-format">Formato: <span>Story</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(29,158,117,0.15);color:#5dd4a4">Wave 1 · Seg</span><div class="inf-name">Kathleen</div><div class="inf-day">28/04 · 17h · Reel</div><div class="inf-serial">#serie-003</div><div class="inf-objective">Teaser estético — caixa na mesa de treino, vibe campanha</div><div class="inf-format">Formato: <span>Reel 15s</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(29,158,117,0.15);color:#5dd4a4">Wave 1 · Ter</span><div class="inf-name">Perolla</div><div class="inf-day">29/04 · 15h · Story</div><div class="inf-serial">#serie-004</div><div class="inf-objective">Embalagem chegando — menciona número de série exclusivo</div><div class="inf-format">Formato: <span>Story</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(29,158,117,0.15);color:#5dd4a4">Wave 1 · Ter</span><div class="inf-name">Alexandre</div><div class="inf-day">29/04 · 17h · Reel</div><div class="inf-serial">#serie-005</div><div class="inf-objective">Treino pesado antecipando o que vem aí — força + mistério</div><div class="inf-format">Formato: <span>Reel treino</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(186,117,23,0.2);color:#f0a830">Wave 2 · Qua</span><div class="inf-name">Cacauzinho</div><div class="inf-day">30/04 · 10h · Reel</div><div class="inf-serial">#serie-006</div><div class="inf-objective">Unboxing energético — abre ao vivo, reação genuína</div><div class="inf-format">Formato: <span>Reel unboxing</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(186,117,23,0.2);color:#f0a830">Wave 2 · Qua</span><div class="inf-name">Soraia</div><div class="inf-day">30/04 · 12h · Reel</div><div class="inf-serial">#serie-007</div><div class="inf-objective">Unboxing feminino — foco estético, detalhes do bordado e bandeira</div><div class="inf-format">Formato: <span>Reel</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(186,117,23,0.2);color:#f0a830">Wave 2 · Qua</span><div class="inf-name">Gabriel</div><div class="inf-day">30/04 · 15h · Reel</div><div class="inf-serial">#serie-008</div><div class="inf-objective">Review técnico — compara com grip tradicional, explica 7mm</div><div class="inf-format">Formato: <span>Reel review</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(186,117,23,0.2);color:#f0a830">Wave 2 · Qui</span><div class="inf-name">Regina</div><div class="inf-day">01/05 · 09h · Reel</div><div class="inf-serial">#serie-009</div><div class="inf-objective">Treino real com grip — barra, pull-up. Copy emocional sobre conforto</div><div class="inf-format">Formato: <span>Reel treino</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(186,117,23,0.2);color:#f0a830">Wave 2 · Qui</span><div class="inf-name">Dan</div><div class="inf-day">01/05 · 15h · Reel+Story</div><div class="inf-serial">#serie-010</div><div class="inf-objective">Detalha os dois lados do grip — couro não-animal vs lona</div><div class="inf-format">Formato: <span>Reel + Story</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(99,153,34,0.2);color:#a3d45a">Wave 3 · Sex</span><div class="inf-name">Ranna</div><div class="inf-day">02/05 · 14h · Reel</div><div class="inf-serial">#serie-011</div><div class="inf-objective">WOD completo — pull-ups, toes-to-bar. Suado, real, link na bio</div><div class="inf-format">Formato: <span>Reel WOD</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(99,153,34,0.2);color:#a3d45a">Wave 3 · Sex</span><div class="inf-name">Carol</div><div class="inf-day">02/05 · 15h · Reel</div><div class="inf-serial">#serie-012</div><div class="inf-objective">Treino feminino — barra e kipping. Urgência com link ativo</div><div class="inf-format">Formato: <span>Reel</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(99,153,34,0.2);color:#a3d45a">Wave 3 · Sex</span><div class="inf-name">Gabriela</div><div class="inf-day">02/05 · 16h · Reel</div><div class="inf-serial">#serie-013</div><div class="inf-objective">Performance alta — muscle-ups, bar complex. Vibe campeonato</div><div class="inf-format">Formato: <span>Reel performance</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(99,153,34,0.2);color:#a3d45a">Wave 3 · Sex</span><div class="inf-name">Bárbara</div><div class="inf-day">02/05 · 20h · Story</div><div class="inf-serial">#serie-014</div><div class="inf-objective">Fechamento noturno — urgência máxima, link direto, "amanhã 10h"</div><div class="inf-format">Formato: <span>Story link</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(83,74,183,0.2);color:#a89ef5">Wave 4 · Sáb</span><div class="inf-name">Gabizinha</div><div class="inf-day">03/05 · 10h · Reel</div><div class="inf-serial">#serie-015</div><div class="inf-objective">Abertura — "ABRIU!" alta energia, link na bio imediato</div><div class="inf-format">Formato: <span>Reel</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(83,74,183,0.2);color:#a89ef5">Wave 4 · Sáb</span><div class="inf-name">Luana</div><div class="inf-day">03/05 · 15h · Reel</div><div class="inf-serial">#serie-016</div><div class="inf-objective">Pico de conversão — treino com grip, urgência de estoque</div><div class="inf-format">Formato: <span>Reel</span></div></div>
+    <div class="inf-card"><span class="inf-wave-badge" style="background:rgba(83,74,183,0.2);color:#a89ef5">Wave 4 · Sáb</span><div class="inf-name">Inêz</div><div class="inf-day">03/05 · 20h · Story</div><div class="inf-serial">#serie-017</div><div class="inf-objective">Fechamento noturno — "última chance, amanhã pode não ter"</div><div class="inf-format">Formato: <span>Story</span></div></div>
+  </div>
+</div>
+
+<!-- ===================== TAB: BRIEFING ===================== -->
+<div id="tab-briefing" class="tab-content">
+  <div class="section-title">Briefing completo para influencers</div>
+
+  <div class="brief-block">
+    <div class="brief-title"><span class="bt-tag" style="background:rgba(29,158,117,0.15);color:#5dd4a4">Wave 1</span> O que mandar para Larah, Vinícius, Kathleen, Perolla, Alexandre</div>
+    <div class="brief-text">
+      Olá, [nome]! A NC Extreme está lançando o <b>Grip Duo Face Orgulho Brasileiro</b> — edição limitada de apenas <b>1.000 unidades numeradas</b>. Nunca fizemos isso antes.<br><br>
+      Você faz parte do lançamento desde o início. Aqui está o que esperamos de você:<br><br>
+      <b>📦 O kit:</b> você vai receber o grip com o seu número de série exclusivo + briefing impresso.<br>
+      <b>🔒 Embargo:</b> não publique nada antes do dia <b>28/04 (Larah, Vinícius, Kathleen)</b> ou <b>29/04 (Perolla, Alexandre)</b>.<br>
+      <b>📸 O que postar:</b> <b>não mostre o produto</b>. Mostre a caixa fechada, a embalagem, a sua reação. Crie curiosidade.<br>
+      <b>❌ O que não fazer:</b> não mencione preço, não coloque link ainda, não revele o grip.<br>
+      <b>#️⃣ Hashtags obrigatórias:</b> #OrgulhoBrasileiro #NCExtreme<br>
+      <b>📲 Marcar:</b> @ncextremeoficial
+    </div>
+    <div class="copy-box">
+      <div class="copy-title">Copy sugerida — Wave 1</div>
+      "A NC Extreme me mandou algo. Número de série exclusivo. Não posso mostrar ainda. Mas olha essa caixa... 🇧🇷 Em breve. @ncextremeoficial #OrgulhoBrasileiro"
+    </div>
+  </div>
+
+  <div class="brief-block">
+    <div class="brief-title"><span class="bt-tag" style="background:rgba(186,117,23,0.2);color:#f0a830">Wave 2</span> O que mandar para Cacauzinho, Soraia, Gabriel, Regina, Dan</div>
+    <div class="brief-text">
+      <b>📅 Data de postagem:</b> Cacauzinho e Soraia e Gabriel → 30/04. Regina e Dan → 01/05.<br>
+      <b>📸 O que postar:</b> agora você pode revelar o produto! Faça o <b>unboxing</b> ou review mostrando:<br>
+      — O número de série (o seu)<br>
+      — O neoprene de <b>7mm</b> no punho<br>
+      — O couro não-animal de um lado e a lona do outro<br>
+      — O produto em uso real no treino<br><br>
+      <b>✅ Pode:</b> falar dos diferenciais técnicos, mostrar o grip em uso, mencionar que são 1.000 unidades.<br>
+      <b>❌ Não pode ainda:</b> colocar link de compra (só a partir de sexta).<br>
+      <b>#️⃣ Hashtags:</b> #OrgulhoBrasileiro #NCExtreme · <b>Marcar:</b> @ncextremeoficial
+    </div>
+    <div class="copy-box">
+      <div class="copy-title">Copy sugerida — Wave 2</div>
+      "Finalmente posso mostrar. Grip Duo Face Orgulho Brasileiro. Edição limitada, 1.000 unidades numeradas. O meu é o #[número]. O neoprene de 7mm muda tudo no punho. Isso é produto nacional de alto nível. 🇧🇷 @ncextremeoficial #OrgulhoBrasileiro"
+    </div>
+  </div>
+
+  <div class="brief-block">
+    <div class="brief-title"><span class="bt-tag" style="background:rgba(99,153,34,0.2);color:#a3d45a">Wave 3</span> O que mandar para Ranna, Carol, Gabriela, Bárbara</div>
+    <div class="brief-text">
+      <b>📅 Data de postagem:</b> 02/05 (Sexta — melhor dia de conversão).<br>
+      <b>📸 O que postar:</b> conteúdo de <b>uso real em treino</b>. Suado. Intenso. Autêntico.<br>
+      — WOD, barra, levantamento com o grip<br>
+      — Mostrar o punho protegido pelo 7mm em movimento real<br>
+      — <b>Link na bio ATIVO</b> apontando para o e-commerce NC<br>
+      — Criar urgência: "amanhã abre / só 1.000 / vai rápido"<br><br>
+      <b>Horários:</b> Ranna 14h · Carol 15h · Gabriela 16h · Bárbara 20h<br>
+      <b>#️⃣ Hashtags:</b> #OrgulhoBrasileiro #NCExtreme · <b>Marcar:</b> @ncextremeoficial
+    </div>
+    <div class="copy-box">
+      <div class="copy-title">Copy sugerida — Wave 3</div>
+      "Treino de hoje foi com o Grip Orgulho Brasileiro. O 7mm muda tudo — punho firme do início ao fim. Amanhã abre o link. Só 1.000 no mundo. 🇧🇷 @ncextremeoficial #OrgulhoBrasileiro"
+    </div>
+  </div>
+
+  <div class="brief-block">
+    <div class="brief-title"><span class="bt-tag" style="background:rgba(83,74,183,0.2);color:#a89ef5">Wave 4</span> O que mandar para Gabizinha, Luana, Inêz</div>
+    <div class="brief-text">
+      <b>📅 Data:</b> 03/05 (Sábado — dia do lançamento).<br>
+      <b>📸 O que postar:</b> conversão direta. Link ativo, urgência de estoque, energia máxima.<br>
+      — Gabizinha: 10h → abertura "ABRIU!"<br>
+      — Luana: 15h → pico de conversão, treino com o grip<br>
+      — Inêz: 20h → fechamento noturno, "última chance"<br><br>
+      <b>Link na bio:</b> [LINK DO ECOMMERCE]<br>
+      <b>Nunca esqueça:</b> mencionar que são 1.000 unidades e que o estoque é limitado.<br>
+      <b>#️⃣ Hashtags:</b> #OrgulhoBrasileiro #NCExtreme · <b>Marcar:</b> @ncextremeoficial
+    </div>
+    <div class="copy-box">
+      <div class="copy-title">Copy sugerida — Wave 4</div>
+      "ABRIU! Grip Duo Face Orgulho Brasileiro — 1.000 unidades numeradas. O meu é o #[número]. Link na bio agora. Corre! 🇧🇷🔥 @ncextremeoficial #OrgulhoBrasileiro"
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB: TRÁFEGO ===================== -->
+<div id="tab-trafego" class="tab-content">
+  <div class="section-title">Distribuição dos R$5.000</div>
+  <div class="alert-box alert-yellow" style="margin-bottom:16px">Invista mais nos dias de maior conversão — sexta e sábado recebem 36% do total juntos.</div>
+  <div class="traf-grid">
+    <div class="traf-card">
+      <div class="traf-phase">Seg + Ter · Awareness</div>
+      <div class="traf-budget">R$800</div>
+      <div class="traf-objetivo">Vídeo emocional como anúncio. Objetivo: alcance. Construir audiência para retargeting.</div>
+      <div class="traf-seg">Seg + Ter · R$400/dia · Meta + Instagram</div>
+    </div>
+    <div class="traf-card">
+      <div class="traf-phase">Qua + Qui · Consideração</div>
+      <div class="traf-budget">R$1.000</div>
+      <div class="traf-objetivo">Anúncio do reveal do produto. Objetivo: visitas ao e-commerce. Começa a construir lista de retargeting.</div>
+      <div class="traf-seg">Qua + Qui · R$500/dia · Feed + Stories</div>
+    </div>
+    <div class="traf-card">
+      <div class="traf-phase">Sexta · Retargeting</div>
+      <div class="traf-budget">R$800</div>
+      <div class="traf-objetivo">Quem visitou e não comprou. Criativo com urgência: "amanhã 10h — 1.000 numeradas". Melhor dia de conversão.</div>
+      <div class="traf-seg">Sexta · R$800 único · Retargeting + Lookalike</div>
+    </div>
+    <div class="traf-card">
+      <div class="traf-phase">Sábado · Conversão</div>
+      <div class="traf-budget">R$1.000</div>
+      <div class="traf-objetivo">Maior aporte do ciclo. Retargeting total + lookalike de compradores. Objetivo: compra direta.</div>
+      <div class="traf-seg">Sábado · R$1.000 único · Conversão</div>
+    </div>
+    <div class="traf-card">
+      <div class="traf-phase">Reserva / Remarketing</div>
+      <div class="traf-budget">R$1.400</div>
+      <div class="traf-objetivo">Buffer para reforçar anúncios que performarem bem. Também usado para remarketing pós-lançamento (quem viu mas não comprou no sábado).</div>
+      <div class="traf-seg">Distribuído conforme performance</div>
+    </div>
+  </div>
+  <div class="gap"></div>
+  <div class="section-title">Segmentações principais</div>
+  <div class="brief-block">
+    <div class="brief-text">
+      <b>Awareness (Seg–Ter):</b> Mulheres e homens 18–45 · Interesses: CrossFit, musculação, corrida, esportes de força · Brasil inteiro.<br><br>
+      <b>Consideração (Qua–Qui):</b> Mesma base + excluir quem já visitou o e-commerce · Adicionar interesses em "acessórios esportivos" e "neoprene".<br><br>
+      <b>Retargeting (Sex–Sáb):</b> Quem visitou ncextreme.com.br nos últimos 7 dias + quem assistiu 75% do vídeo + lookalike 1% de compradores anteriores.<br><br>
+      <b>Criativo por fase:</b> Awareness → vídeo emocional da campanha · Consideração → foto do produto + "1.000 numeradas" · Retargeting → produto + contador + urgência de prazo.
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB: CHECKLIST ===================== -->
+<div id="tab-checklist" class="tab-content">
+  <div class="section-title">Checklist operacional — faça antes de segunda</div>
+  <div class="checklist" id="cl">
+    <div class="check-item"><div class="check-box" onclick="chk(this)"></div><div class="check-label"><b>Kit físico pronto:</b> 17 caixas com identidade visual da campanha, cartão com número de série personalizado, briefing impresso e data de embargo visível. <span class="check-tag" style="background:rgba(200,30,30,0.15);color:#e07070">Urgente</span></div></div>
+    <div class="check-item"><div class="check-box" onclick="chk(this)"></div><div class="check-label"><b>Logística de envio:</b> todos os 17 kits enviados com rastreio. Larah, Vinícius, Kathleen precisam receber antes de sábado 26/04. Perolla e Alexandre podem receber até domingo 27/04.</div></div>
+    <div class="check-item"><div class="check-box" onclick="chk(this)"></div><div class="check-label"><b>Confirmar embargo com cada influencer:</b> WhatsApp individual confirmando que receberam e entenderam a data de postagem. Não deixar solto em grupo.</div></div>
+    <div class="check-item"><div class="check-box" onclick="chk(this)"></div><div class="check-label"><b>E-commerce configurado:</b> página do produto pronta, estoque de 1.000 unidades, preço definido, frete calculado, checkout funcionando no mobile. <span class="check-tag" style="background:rgba(200,30,30,0.15);color:#e07070">Crítico</span></div></div>
+    <div class="check-item"><div class="check-box" onclick="chk(this)"></div><div class="check-label"><b>Link na bio configurado:</b> Linktree ou link direto apontando para a página do produto. Testar o link antes de segunda.</div></div>
+    <div class="check-item"><div class="check-box" onclick="chk(this)"></div><div class="check-label"><b>Vídeo emocional da campanha:</b> corte final aprovado, legendado, pronto para subir segunda 28/04 às 08h e como anúncio no Meta.</div></div>
+    <div class="check-item"><div class="check-box" onclick="chk(this)"></div><div class="check-label"><b>Meta Ads configurado:</b> conta de anúncios pronta, pixel instalado no e-commerce, públicos criados (crossfit + musculação + remarketing), criativos aprovados.</div></div>
+    <div class="check-item"><div class="check-box" onclick="chk(this)"></div><div class="check-label"><b>Planilha de controle:</b> tabela com nome, contato, número de série, wave, horário e status (enviado / confirmou embargo / postou).</div></div>
+    <div class="check-item"><div class="check-box" onclick="chk(this)"></div><div class="check-label"><b>Artes da campanha prontas:</b> stories, posts de feed, criativos de anúncio — tudo com a identidade visual "Orgulho Brasileiro" (verde, amarelo, azul).</div></div>
+    <div class="check-item"><div class="check-box" onclick="chk(this)"></div><div class="check-label"><b>Loja NC Experience preparada:</b> display físico dos kits, treinamento da equipe para o lançamento, estrutura para a live de sábado às 15h.</div></div>
+    <div class="check-item"><div class="check-box" onclick="chk(this)"></div><div class="check-label"><b>Número de contato único:</b> definir quem vai responder dúvidas dos influencers durante a semana. Um número só, não deixar disperso.</div></div>
+    <div class="check-item"><div class="check-box" onclick="chk(this)"></div><div class="check-label"><b>Lembrete D-1 preparado:</b> mensagem pronta para enviar para todos os 17 no sábado 02/05 à noite com link, hashtags e horário de cada wave.</div></div>
+    <div class="check-item"><div class="check-box" onclick="chk(this)"></div><div class="check-label"><b>Pós-venda planejado:</b> mensagem personalizada com número de série para cada comprador assim que a venda for confirmada. Faz o cliente sentir que tem algo único.</div></div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+function showTab(tab, el) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  el.classList.add('active');
+}
+
+function toggleDay(id) {
+  var body = document.getElementById('day-' + id);
+  var chev = document.getElementById('chev-' + id);
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  if (chev) chev.classList.toggle('open', !isOpen);
+}
+
+function chk(el) {
+  el.classList.toggle('done');
+}
+
+// Abre o primeiro dia por padrão
+toggleDay('seg');
+</script>
+</body>
+</html>
